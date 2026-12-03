@@ -32,6 +32,9 @@ jobs:
   publish-openvsx:
     name: Publish to Open VSX Registry
     needs: [extract-version]
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/publishOpenVSX.yml
     secrets: inherit
     with:

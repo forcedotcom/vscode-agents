@@ -52,8 +52,16 @@ jobs:
   publish:
     needs: [ctc-open, get-release-version]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # ovsx exchanges this token for a short-lived Open VSX publish token
+      # (--trusted-publishing below) -- no PAT stored. Open VSX trust keys off
+      # workflow_ref, the top-level workflow that initiated the run -- when
+      # dispatched via workflow_call that's publishOnRelease.yml, not this
+      # file -- so the trusted publisher must be registered against
+      # publishOnRelease.yml.
+      id-token: write
     env:
-      OVSX_PAT: ${{ secrets.IDEE_OVSX_PAT }}
       PUBLISH_VERSION: ${{ needs.get-release-version.outputs.release-version }}
       GITHUB_TOKEN: ${{ secrets.IDEE_GH_TOKEN }}
     steps:
@@ -72,7 +80,7 @@ jobs:
       - name: Display downloaded vsix files
         run: ls -R ./extensions
       - run: npm ci
-      - run: find ./extensions -type f -name "*.vsix" -exec npx ovsx publish {} -p ${{ env.OVSX_PAT }} \;
+      - run: find ./extensions -type f -name "*.vsix" -exec npx ovsx publish --trusted-publishing {} \;
       - run: echo "SUCCESSFULLY published"
   ctcCloseSuccess:
     needs: [ctc-open, publish]
