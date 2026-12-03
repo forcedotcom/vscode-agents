@@ -1,3 +1,13 @@
+## [1.17.3](https://github.com/salesforcecli/vsode-agents/compare/v1.17.2...v1.17.3) (2026-12-03)
+
+### Bug Fixes
+
+- open Agent Script agents in the new Agentforce Builder @W-22479799 ([#232](https://github.com/salesforcecli/vsode-agents/issues/232)) ([d848b47](https://github.com/salesforcecli/vsode-agents/commit/d848b4713f6c8839d0514f30a107225c8b112360))
+- open the right bundle version from a versioned aiAuthoringBundles folder @W-24993901@ ([#235](https://github.com/salesforcecli/vsode-agents/issues/235)) ([c82bde0](https://github.com/salesforcecli/vsode-agents/commit/c82bde008a95e2442e18a7419cb3e76f11efb779))
+- Restore `package.json` and lockfile consistency so `npm ci` passes, bump deps to latest W-25116496 ([#236](https://github.com/salesforcecli/vsode-agents/issues/236)) ([2588811](https://github.com/salesforcecli/vsode-agents/commit/2588811f64109587fff7334c09ce77e5eb3c87ec)), closes [#230](https://github.com/salesforcecli/vsode-agents/issues/230) [#229](https://github.com/salesforcecli/vsode-agents/issues/229)
+- show publish error actions and don't suggest republishing after a post-commit failure W-24993842 ([#234](https://github.com/salesforcecli/vsode-agents/issues/234)) ([8620ada](https://github.com/salesforcecli/vsode-agents/commit/8620adaf00ebccea3b5a8ee9f8758d76cb9fae8d)), closes [forcedotcom/agents#403](https://github.com/forcedotcom/agents/issues/403) [#403](https://github.com/salesforcecli/vsode-agents/issues/403) [forcedotcom/agents#403](https://github.com/forcedotcom/agents/issues/403)
+- Update dependencies (and various usage) to latest @W-24127726 ([#230](https://github.com/salesforcecli/vsode-agents/issues/230)) ([2ccdf65](https://github.com/salesforcecli/vsode-agents/commit/2ccdf65b05729b6b4ff548433818b1457c3d61bc))
+
 ## [1.17.2](https://github.com/salesforcecli/vsode-agents/compare/v1.17.1...v1.17.2) (2026-06-02)
 
 ### Bug Fixes
