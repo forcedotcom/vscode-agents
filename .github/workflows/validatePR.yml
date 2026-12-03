@@ -7,3 +7,23 @@ on:
 jobs:
   pr-validation:
     uses: salesforcecli/github-workflows/.github/workflows/validatePR.yml@main
+
+  lockfile-registry:
+    name: Lockfiles resolve from public npm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # CI installs from registry.npmjs.org; a lockfile URL pointing at an internal
+      # mirror (e.g. Nexus, picked up from a developer's ~/.npmrc) breaks `npm ci`.
+      - name: Check lockfile resolved URLs
+        run: |
+          bad=$(git grep -n '"resolved":' -- '*package-lock.json' '*npm-shrinkwrap.json' | grep -v '"resolved": "https://registry.npmjs.org/' || true)
+          if [ -n "$bad" ]; then
+            echo "$bad" | while IFS=: read -r file line _; do
+              echo "::error file=$file,line=$line::Lockfile entry must resolve from https://registry.npmjs.org/"
+            done
+            echo "Replace the mirror host in these URLs with https://registry.npmjs.org/ (integrity hashes stay valid)."
+            echo "npm install alone keeps existing resolved URLs, so it won't fix them."
+            exit 1
+          fi
+          echo "All lockfile entries resolve from https://registry.npmjs.org/"
