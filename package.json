@@ -13,7 +13,7 @@
   "icon": "images/agentforce-dx.png",
   "license": "Apache-2.0",
   "engines": {
-    "vscode": "^1.90.0"
+    "vscode": "^1.105.0"
   },
   "categories": [
     "Extension Packs"
