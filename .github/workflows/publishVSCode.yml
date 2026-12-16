@@ -52,8 +52,12 @@ jobs:
   publish:
     needs: [ctc-open, get-release-version]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # vsce exchanges this job's OIDC token for a short-lived Marketplace publish token
+      # (--oidc below) -- no PAT stored.
+      id-token: write
     env:
-      VSCE_PERSONAL_ACCESS_TOKEN: ${{ secrets.VSCE_PERSONAL_ACCESS_TOKEN }}
       PUBLISH_VERSION: ${{ needs.get-release-version.outputs.release-version }}
       GITHUB_TOKEN: ${{ secrets.IDEE_GH_TOKEN }}
     steps:
@@ -74,7 +78,7 @@ jobs:
       - name: Configure Git for private repo access
         run: git config --global --add url."https://${{ secrets.IDEE_GH_TOKEN }}@github.com/".insteadOf "https://github.com/"
       - run: npm ci
-      - run: find ./extensions -type f -name "*.vsix" -exec npx vsce publish --pat ${{ env.VSCE_PERSONAL_ACCESS_TOKEN }} --packagePath {} \;
+      - run: find ./extensions -type f -name "*.vsix" -exec npx vsce publish --oidc --packagePath {} \;
       - run: echo "SUCCESSFULLY published"
   ctcCloseSuccess:
     needs: [ctc-open, publish]
