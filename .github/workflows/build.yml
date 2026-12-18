@@ -20,13 +20,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch-name }}
-          token: ${{ secrets.IDEE_GH_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
           cache: npm
-      #      - name: Configure Git for private repo access
-      #        run: git config --global --add url."https://${{ secrets.IDEE_GH_TOKEN }}@github.com/".insteadOf "https://github.com/"
       - run: npm ci
       - run: npm --version
       - run: node --version
