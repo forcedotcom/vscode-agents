@@ -1,0 +1,15 @@
+name: automerge
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '42 2,5,8,11 * * *'
+
+jobs:
+  automerge:
+    uses: salesforcecli/github-workflows/.github/workflows/automerge.yml@main
+    with:
+      # this repo disallows merge commits; the shared workflow defaults to 'merge'
+      mergeMethod: squash
+    secrets:
+      # main requires a code-owner review; svc-idee-bot can bypass it, the default GITHUB_TOKEN can't
+      SVC_CLI_BOT_GITHUB_TOKEN: ${{ secrets.IDEE_GH_TOKEN }}
